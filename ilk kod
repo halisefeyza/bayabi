@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baya Bi' - baya bi sizden e biraz da bizden</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #fef9f3 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #f5f0e8;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #c4506b 0%, #e8774a 30%, #d4627b 60%, #5a8ca8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            color: #666;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 140px;
+            z-index: 999;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            color: #5a8ca8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #c4506b, #e8774a);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #c4506b, #e8774a, #5a8ca8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid;
+        }
+
+        .category-card:nth-child(1) { border-color: #e8774a; }
+        .category-card:nth-child(2) { border-color: #5a8ca8; }
+        .category-card:nth-child(3) { border-color: #c4506b; }
+        .category-card:nth-child(4) { border-color: #8b5a8e; }
+        .category-card:nth-child(5) { border-color: #d4627b; }
+        .category-card:nth-child(6) { border-color: #e89b5a; }
+        .category-card:nth-child(7) { border-color: #6a9ab0; }
+        .category-card:nth-child(8) { border-color: #d47b93; }
+        .category-card:nth-child(9) { border-color: #b56576; }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e8774a, #c4506b);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            margin-right: 0.3rem;
+            font-weight: 600;
+        }
+
+        .interaction-info {
+            background: linear-gradient(135deg, #f0f8ff, #fff5f5);
+            border: 2px solid #e8774a;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .interaction-info h3 {
+            color: #c4506b;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .interaction-info p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .interaction-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .team-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .team-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #c4506b, #5a8ca8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f5f0e8, #fef9f3);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c4506b, #e8774a, #5a8ca8);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .team-member h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #c4506b, #e8774a, #5a8ca8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .team-member-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">BAYA Bİ'</div>
+        <div class="tagline">baya bi sizden e biraz da bizden</div>
+        <div class="description">yazıyoruz, çiziyoruz, düşüncelerimizi paylaşıyoruz - sizden biri gibi ama bizce!</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="#categories">Kategoriler</a></li>
+            <li><a href="#team">Baya bi' ekip</a></li>
+            <li><a href="#contact">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero" id="home">
+            <h1>Z Kuşağından Z Kuşağına 🎨</h1>
+            <p>Gençlerin kaleminden, objektifinden ve mikrofonundan... Edebiyattan bilime, yemekten geziye, günlükten felsefeye her şey burada!</p>
+        </div>
+
+        <div class="interaction-info">
+            <h3>💬 Etkileşime Açığız!</h3>
+            <p>Tüm içeriklerimizde yorum yapabilir, beğenebilir ve paylaşabilirsiniz!</p>
+            <div class="interaction-icons">
+                <span title="Yorum">💬</span>
+                <span title="Beğeni">❤️</span>
+                <span title="Paylaş">📤</span>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; background: linear-gradient(135deg, #c4506b, #5a8ca8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent;" id="categories">Kategoriler</h2>
+        
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-icon">🍳</div>
+                <h3>Baya bi' kaotik mutfak</h3>
+                <p>Yemek tarifleri, mutfak deneyleri ve lezzet hikayeleri</p>
+                <span class="badge">📹 Vlog</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🗺️</div>
+                <h3>Baya bi' görülesi</h3>
+                <p>Gezi yazıları, mekan önerileri ve keşif hikayeleri</p>
+                <span class="badge">📹 Vlog</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💭</div>
+                <h3>Baya bi' düşünceli</h3>
+                <p>Deneme yazıları, felsefi düşünceler ve derin sorular</p>
+                <span class="badge">🎙️ Podcast</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📊</div>
+                <h3>Baya bi' ciddi</h3>
+                <p>Araştırma yazıları, makaleler ve bilimsel içerikler</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">✨</div>
+                <h3>Baya bi' derinden</h3>
+                <p>Şiirler, manevi yazılar ve ruhsal paylaşımlar</p>
+                <span class="badge">📹 YouTube</span>
+                <span class="badge">🎬 Klip</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📸</div>
+                <h3>Baya bi' sıradan</h3>
+                <p>Günlük türü yazılar, fotoğraflar ve anlar</p>
+                <span class="badge">📹 Vlog</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Baya bi' okur</h3>
+                <p>Kitap yorumları, eleştiriler ve okuma önerileri</p>
+                <span class="badge">🎙️ Podcast</span>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>Baya bi' sen</h3>
+                <p>Çizgi roman serisi ve görsel hikayeler</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🌟</div>
+                <h3>Baya bi' hayal ürünü</h3>
+                <p>Öyküler, kurgusal hikayeler ve hayal dünyaları</p>
+            </div>
+        </div>
+
+        <div class="team-section" id="team">
+            <h2>Baya bi' ekip 👥</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Sizden biri gibi ama bizce yazan, çizen, düşünen 10 genç...</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-avatar">A</div>
+                    <h3>Baya bi' Ayşe</h3>
+                    <p>Edebiyat ve felsefe tutkunu</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">M</div>
+                    <h3>Baya bi' Mehmet</h3>
+                    <p>Kaotik mutfak deneycisi</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">Z</div>
+                    <h3>Baya bi' Zeynep</h3>
+                    <p>Gezgin ruh, maceracı</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">C</div>
+                    <h3>Baya bi' Can</h3>
+                    <p>Bilim meraklısı araştırmacı</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">E</div>
+                    <h3>Baya bi' Elif</h3>
+                    <p>Şair ruh, kelime sanatçısı</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">B</div>
+                    <h3>Baya bi' Burak</h3>
+                    <p>Günlük tutan anı avcısı</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">S</div>
+                    <h3>Baya bi' Selin</h3>
+                    <p>Kitap kurdu, eleştirmen</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">D</div>
+                    <h3>Baya bi' Deniz</h3>
+                    <p>Çizgi roman sanatçısı</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">Y</div>
+                    <h3>Baya bi' Yağmur</h3>
+                    <p>Hikaye anlatıcısı, hayal kurucusu</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">K</div>
+                    <h3>Baya bi' Kaan</h3>
+                    <p>Podcast yapımcısı, ses sanatçısı</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h3 style="font-size: 2rem; margin-bottom: 1rem;">📬 Bize Yazın</h3>
+        <p>Fikirlerinizi, önerilerinizi ve sorularınızı bizimle paylaşın!</p>
+        <p style="margin-top: 1rem;"><strong>Email:</strong> <span id="email-address">info@bayabi.com</span></p>
+        <p><strong>Baya Bi'</strong> - Z Kuşağından Z Kuşağına</p>
+        <p>baya bi sizden e biraz da bizden ✨</p>
+        <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="Spotify">🎵</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">© 2024 Baya Bi' - Tüm hakları saklıdır</p>
+    </footer>
+</body>
+</html>
